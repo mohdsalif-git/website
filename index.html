@@ -12,7 +12,14 @@
   <link rel="stylesheet" href="css/animations.css">
   <link rel="stylesheet" href="css/styles.css">
 </head>
-<body>
+<body class="has-custom-cursor">
+  <!-- Preloader -->
+  <div id="loader" class="loader" aria-hidden="false">
+    <svg class="loader-ring" viewBox="0 0 50 50" width="48" height="48" aria-hidden="true">
+      <circle cx="25" cy="25" r="20" fill="none" stroke-width="4" stroke="currentColor" stroke-linecap="round"></circle>
+    </svg>
+  </div>
+
   <header class="site-header">
     <div class="container header-inner">
       <a class="logo" href="#">LEGEND</a>
@@ -39,7 +46,7 @@
             <a class="btn ghost" href="#contact">Hire Me</a>
           </div>
         </div>
-        <div class="hero-visual" data-animate="float">
+        <div class="hero-visual" data-animate="float" id="heroVisual" data-parallax>
           <div class="device">
             <div class="screen">
               <div class="preview-grid">
@@ -129,6 +136,10 @@
       <div id="modalContent"></div>
     </div>
   </div>
+
+  <!-- Custom cursor elements -->
+  <div id="cursor" class="cursor" aria-hidden="true"></div>
+  <div id="cursorBlur" class="cursor-blur" aria-hidden="true"></div>
 
   <!-- JS -->
   <script src="js/ui.js" defer></script>

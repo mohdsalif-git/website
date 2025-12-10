@@ -1,33 +1,58 @@
-/* motion utilities */
-[data-animate]{opacity:0;transform:translateY(12px);transition:opacity .6s cubic-bezier(.2,.9,.3,1),transform .6s cubic-bezier(.2,.9,.3,1)}
+/* ...existing code... */
+:root{
+  --motion-fast: 160ms;
+  --motion-medium: 420ms;
+  --motion-slow: 760ms;
+  --stagger: 0.07s;
+}
+
+/* reveal utility with stagger support */
+[data-animate]{opacity:0;transform:translateY(16px) translateZ(0);transition:opacity var(--motion-medium) cubic-bezier(.2,.9,.3,1),transform var(--motion-medium) cubic-bezier(.2,.9,.3,1);will-change:transform,opacity}
 [data-animate].is-visible{opacity:1;transform:none}
 
-/* specific types */
-[data-animate="fade-up"]{transition-duration:.6s}
-[data-animate="card"]{transition-duration:.45s;transition-timing-function:cubic-bezier(.16,1,.3,1)}
-[data-animate="float"]{opacity:1;animation:float 6s ease-in-out infinite;transform:none}
+/* stagger helper (set --i on children) */
+.stagger > *{transition-delay: calc(var(--i) * var(--stagger)); opacity:0; transform:translateY(12px)}
+.stagger > *.is-visible{opacity:1; transform:none}
 
-/* small micro interactions */
-.project-card:hover .thumb{transform:scale(1.03) rotate(-1deg)}
+/* float and complex micro-interactions */
+[data-animate="float"]{opacity:1;animation:float 6s ease-in-out infinite;transform:none}
+[data-animate="card"]{transition-duration:var(--motion-fast);transition-timing-function:cubic-bezier(.16,1,.3,1)}
+
+/* tile pop remains */
 .preview-grid .tile{animation:tilePop .9s ease both}
 .preview-grid .tile:nth-child(2){animation-delay:.08s}
 .preview-grid .tile:nth-child(3){animation-delay:.16s}
 .preview-grid .tile:nth-child(4){animation-delay:.22s}
 
-/* keyframes */
-@keyframes float{
-  0%{transform:translateY(0)}
-  50%{transform:translateY(-10px)}
-  100%{transform:translateY(0)}
-}
-@keyframes tilePop{
-  0%{opacity:0;transform:translateY(18px) scale(.98)}
-  60%{opacity:1;transform:translateY(-6px) scale(1.02)}
-  100%{transform:none}
-}
+/* loader */
+.loader{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;background:linear-gradient(180deg,rgba(2,6,10,0.85),rgba(2,6,10,0.95));z-index:9999;backdrop-filter: blur(4px);transition:opacity .45s ease}
+.loader[aria-hidden="true"]{opacity:0;pointer-events:none;visibility:hidden}
+.loader-ring{color:var(--accent);animation:spin 1.1s linear infinite}
+@keyframes spin{0%{transform:rotate(0)}100%{transform:rotate(360deg)}}
+
+/* custom cursor */
+.cursor, .cursor-blur{position:fixed;left:0;top:0;pointer-events:none;mix-blend-mode:screen;transition:transform .12s linear, width .12s linear, height .12s linear, opacity .18s}
+.cursor{width:10px;height:10px;border-radius:50%;background:linear-gradient(90deg,var(--accent),#5eead4);box-shadow:0 6px 22px rgba(110,231,183,.18);transform:translate(-50%,-50%) scale(1)}
+.cursor-blur{width:120px;height:120px;border-radius:50%;background:radial-gradient(circle, rgba(110,231,183,0.16) 0%, rgba(110,231,183,0.04) 40%, transparent 60%);transform:translate(-50%,-50%) scale(1);opacity:.9;filter:blur(10px)}
+
+/* hover states for cursor (applied via JS) */
+.cursor--hover{transform:translate(-50%,-50%) scale(2.6)}
+.cursor-blur--hover{transform:translate(-50%,-50%) scale(1.2);opacity:1}
+
+/* 3D tilt card */
+.project-card{transform-style:preserve-3d;will-change:transform,box-shadow}
+.project-card[data-tilt]{transition:transform .22s cubic-bezier(.2,.9,.3,1),box-shadow .22s}
+.project-card[data-tilt]:hover{box-shadow:0 26px 48px rgba(2,10,12,.55)}
+
+/* modal animation */
+.modal-panel{transform-origin:center;transform:translateY(8px) scale(.96);opacity:0;transition:transform var(--motion-medium) cubic-bezier(.22,.95,.32,1),opacity var(--motion-medium)}
+.modal[aria-hidden="false"] .modal-panel{transform:none;opacity:1}
 
 /* reduced motion */
 @media (prefers-reduced-motion:reduce){
+  .loader{display:none}
   [data-animate]{transition:none !important;opacity:1 !important;transform:none !important}
-  .device,.preview-grid .tile{animation:none !important}
+  .cursor, .cursor-blur{display:none}
+  .preview-grid .tile{animation:none !important}
 }
+/* ...existing code... */
