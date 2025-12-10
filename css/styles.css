@@ -35,8 +35,17 @@ body{
   background:linear-gradient(180deg,rgba(10,14,39,0.8),transparent);
 }
 
-.container{max-width:var(--max);margin:0 auto;padding:0 20px}
-.header-inner{display:flex;align-items:center;justify-content:space-between;padding:18px 0}
+.container{
+    max-width:var(--max);
+    margin:0 auto;
+    padding:0 20px
+}
+.header-inner{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    padding:18px 0;
+}
 .logo{
   font-weight:800;
   letter-spacing:2px;
@@ -75,7 +84,11 @@ body{
   transform:translateY(-2px);
 }
 .nav-list a:hover::before{width:100%}
-.nav-toggle{display:none;background:transparent;border:0;color:var(--accent);font-size:20px}
+.nav-toggle{
+    display:none;
+    background:transparent;
+    border:0;color:var(--accent);
+    font-size:20px}
 
 /* HERO */
 .hero{padding:70px 0 60px;position:relative;overflow:hidden}
@@ -265,8 +278,8 @@ body{
 .project-card:hover .thumb{filter:brightness(1.1)}
 
 /* About / contact */
-.about-grid{display:grid;grid-template-columns:1fr 220px;gap:20px;position:relative;z-index:1}
-.skills{list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:10px}
+.about-grid{display:flex;grid-template-columns:1fr 220px; flex-direction: column;gap:20px;position:relative;z-index:1}
+.skills{list-style:none;padding:0;margin:0;display:flex;flex-wrap: wrap;gap:15px;}
 .skills li{
   padding:8px 12px;
   border-left:3px solid var(--accent);
@@ -288,6 +301,9 @@ body{
   margin-bottom:10px;
   transition:all .3s;
   backdrop-filter:blur(4px);
+}
+#contact{
+    padding-bottom: 100px;
 }
 .contact-form input:focus,.contact-form textarea:focus{
   outline:none;
