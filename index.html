@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Legendary Portfolio</title>
+
+  <!-- Google fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
+
+  <!-- CSS -->
+  <link rel="stylesheet" href="css/animations.css">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="logo" href="#">LEGEND</a>
+      <nav class="nav">
+        <button class="nav-toggle" aria-label="Open menu">☰</button>
+        <ul class="nav-list">
+          <li><a href="#home">Home</a></li>
+          <li><a href="#projects">Projects</a></li>
+          <li><a href="#about">About</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section id="home" class="hero">
+      <div class="container hero-grid">
+        <div class="hero-content" data-animate="fade-up">
+          <h1>Design. Build. Inspire.</h1>
+          <p class="lead">I craft clean interfaces and polished experiences — with motion and intent.</p>
+          <div class="hero-cta">
+            <a class="btn" href="#projects">See Work</a>
+            <a class="btn ghost" href="#contact">Hire Me</a>
+          </div>
+        </div>
+        <div class="hero-visual" data-animate="float">
+          <div class="device">
+            <div class="screen">
+              <div class="preview-grid">
+                <div class="tile" style="--i:0"></div>
+                <div class="tile" style="--i:1"></div>
+                <div class="tile" style="--i:2"></div>
+                <div class="tile" style="--i:3"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="projects" class="section container">
+      <h2 class="section-title" data-animate="fade-up">Selected Projects</h2>
+      <div class="filters" data-animate="fade-up">
+        <button class="filter active" data-filter="*">All</button>
+        <button class="filter" data-filter="web">Web</button>
+        <button class="filter" data-filter="ui">UI</button>
+        <button class="filter" data-filter="apps">Apps</button>
+      </div>
+
+      <div class="projects-grid" id="projectsGrid">
+        <article class="project-card" data-tags="web ui" data-animate="card">
+          <div class="thumb"></div>
+          <h3>Interactive Dashboard</h3>
+          <p class="meta">Web · UI</p>
+        </article>
+
+        <article class="project-card" data-tags="apps" data-animate="card">
+          <div class="thumb"></div>
+          <h3>Mobile Habit App</h3>
+          <p class="meta">Apps</p>
+        </article>
+
+        <article class="project-card" data-tags="web" data-animate="card">
+          <div class="thumb"></div>
+          <h3>Marketing Site</h3>
+          <p class="meta">Web</p>
+        </article>
+
+        <article class="project-card" data-tags="ui" data-animate="card">
+          <div class="thumb"></div>
+          <h3>Design System</h3>
+          <p class="meta">UI</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="about" class="section about container" data-animate="fade-up">
+      <h2 class="section-title">About</h2>
+      <div class="about-grid">
+        <p>I’m a product-focused designer & front-end dev who loves motion, performance and clean code. I build components and experiences that feel purposeful.</p>
+        <ul class="skills">
+          <li>UI / UX</li>
+          <li>React / Vanilla JS</li>
+          <li>Performance</li>
+          <li>Animation</li>
+        </ul>
+      </div>
+    </section>
+
+    <section id="contact" class="section contact container" data-animate="fade-up">
+      <h2 class="section-title">Contact</h2>
+      <form class="contact-form" id="contactForm">
+        <input name="name" placeholder="Name" required />
+        <input name="email" type="email" placeholder="Email" required />
+        <textarea name="message" rows="4" placeholder="How can I help?"></textarea>
+        <div class="form-actions">
+          <button class="btn" type="submit">Send</button>
+        </div>
+      </form>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>© <span id="year"></span> LEGEND — Built with motion.</p>
+    </div>
+  </footer>
+
+  <!-- Modal for project details -->
+  <div id="projectModal" class="modal" aria-hidden="true">
+    <div class="modal-panel" role="dialog" aria-modal="true">
+      <button class="modal-close" aria-label="Close">✕</button>
+      <div id="modalContent"></div>
+    </div>
+  </div>
+
+  <!-- JS -->
+  <script src="js/ui.js" defer></script>
+  <script src="js/main.js" defer></script>
+</body>
+</html>
